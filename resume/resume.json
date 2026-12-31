@@ -34,7 +34,7 @@
       "summary": "Seed-stage startup building on [Apache Gravitino](https://gravitino.apache.org) (open-source data catalog) and an enterprise Iceberg REST Catalog.",
       "highlights": [
         "Designed and implemented Apache Iceberg table encryption in the enterprise Iceberg REST Catalog, with keys referenced in an external KMS, key metadata served to query engines, and catalog-side metadata integrity checks.",
-        "Cut a Gravitino CI integration-test suite from ~1 hour to under 10 minutes (~10x) by profiling container lifecycles and moving to a shared Testcontainers instance per run; merged into Apache Gravitino.",
+        "Traced slow Gravitino database tests to per-test backend rebuilds and fsync-heavy table truncation; the fix cut the MySQL test lane from 34 to 3.7 minutes (9.1x) and merged upstream.",
         "Designed and prototyped tombstone-based soft delete and incremental / full-refresh materialized view maintenance against the draft Iceberg materialized view spec.",
         "Contributed to Apache Iceberg spec discussions on REST catalog read restrictions, materialized views, and table encryption.",
         "Self-initiated and prototyped Loom, a release-qualification CI/CD platform to catch regressions before release.",
