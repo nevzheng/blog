@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Apache Gravitino",
+    "url": "https://gravitino.apache.org",
+    "repo": "apache/gravitino",
+    "role": "Contributor, 32 merged PRs (Jul–Nov 2026, at Datastrato)",
+    "summary": "Open-source metadata catalog for Iceberg, Hive, relational databases, and other data sources.",
+    "contributions": [
+      {
+        "text": "Added Apache Iceberg v3 data types (variant, geometry, geography, nanosecond timestamps, unknown) to Gravitino's type system and Iceberg catalog, and enabled v3 table creation; shipped in 2.0.0",
+        "prs": [11932, 11938, 11957, 11958, 11969]
+      },
+      {
+        "text": "Cut core database test time (H2, MySQL, PostgreSQL) from 55 to 10.6 min (5.2x) by reusing backends per test class, deleting rows instead of truncating 46 tables, and keeping test data on tmpfs",
+        "prs": [13518, 13899]
+      },
+      {
+        "text": "Fixed a missing scope check in the Lance REST service that let a client drop any catalog, including Hive and Iceberg catalogs it could not list; such requests now return 404",
+        "prs": [14273]
+      }
+    ]
+  }
+]

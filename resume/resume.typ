@@ -1,5 +1,5 @@
-// Résumé PDF, rendered from resume.json (JSON Resume schema).
-// Edit content in resume.json; tune layout in the settings block below.
+// Résumé PDF, rendered from resume.json (JSON Resume schema) and open-source.json.
+// Edit content in those files; tune layout in the settings block below.
 // Build: npm run resume:pdf  (writes public/resume.pdf)
 
 // ---------- Layout settings ----------
@@ -119,6 +119,24 @@
   parbreak()
   if "x-note" in e { emph(e.at("x-note")); parbreak() }
 })
+
+// ---------- Open source ----------
+#let open-source = json("open-source.json")
+#let contribution-text(repo, c) = {
+  let links = c.prs.map(n => "[#" + str(n) + "](https://github.com/" + repo + "/pull/" + str(n) + ")")
+  c.text + " (" + links.join(", ") + ")."
+}
+#if open-source.len() > 0 {
+  section("Open Source Contributions", for p in open-source {
+    block(above: cfg.job-gap, {
+      strong(link(p.url, p.name))
+      if "role" in p { " | " + p.role }
+      parbreak()
+      if "summary" in p { emph(rich(p.summary)); parbreak() }
+      bullets(p.contributions.map(c => contribution-text(p.repo, c)))
+    })
+  })
+}
 
 // Page count, for CI: typst query ... "<page-count>" --field value --one
 #context [#metadata(counter(page).final().first()) <page-count>]

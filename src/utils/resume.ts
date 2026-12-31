@@ -1,6 +1,8 @@
 // Helpers for the résumé page and Markdown export.
-// Source of truth: resume/resume.json (JSON Resume schema).
+// Source of truth: resume/resume.json (JSON Resume schema) and
+// resume/open-source.json (upstream contributions).
 import data from "../../resume/resume.json";
+import openSourceData from "../../resume/open-source.json";
 
 export const resume = data;
 
@@ -14,6 +16,27 @@ export function downloadName(ext: "pdf" | "md"): string {
 type Work = (typeof data.work)[number] & {
   "x-groups"?: { title: string; highlights: number[] }[];
 };
+
+type Contribution = { text: string; prs: number[] };
+
+type OpenSourceProject = {
+  name: string;
+  url: string;
+  /** GitHub owner/name that the PR numbers belong to. */
+  repo: string;
+  role?: string;
+  summary?: string;
+  contributions: Contribution[];
+};
+
+/** Upstream projects contributed to. Empty hides the section everywhere. */
+export const openSource: OpenSourceProject[] = openSourceData;
+
+/** Text field for a contribution, with its PRs as [#n](url) links. */
+export function contributionText(repo: string, c: Contribution): string {
+  const links = c.prs.map(n => `[#${n}](https://github.com/${repo}/pull/${n})`);
+  return `${c.text} (${links.join(", ")}).`;
+}
 
 const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
 
@@ -112,6 +135,15 @@ export function toMarkdown(): string {
       ""
     );
     if ("x-note" in e && e["x-note"]) out.push(`_${e["x-note"]}_`, "");
+  }
+  if (openSource.length > 0) out.push("## Open Source Contributions", "");
+  for (const p of openSource) {
+    out.push(`**[${p.name}](${p.url})**${p.role ? ` | ${p.role}` : ""}`, "");
+    if (p.summary) out.push(`_${p.summary}_`, "");
+    out.push(
+      ...p.contributions.map(c => `- ${contributionText(p.repo, c)}`),
+      ""
+    );
   }
   return out.join("\n").trimEnd() + "\n";
 }

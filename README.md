@@ -77,7 +77,12 @@ Based on [AstroPaper v5](https://github.com/satnaing/astro-paper). See their [do
 
 ## Résumé
 
-`resume/resume.json` ([JSON Resume](https://jsonresume.org/) schema) is the single source of truth:
+Content lives in two files:
+
+- `resume/resume.json` ([JSON Resume](https://jsonresume.org/) schema): everything except open source contributions.
+- `resume/open-source.json`: contributions, grouped by project. List PR numbers in `prs` and each renderer links them using `repo`. Leave the final period off `text`; it goes after the links. An empty list hides the section.
+
+Both feed three outputs:
 
 - **PDF:** `resume/resume.typ` (Typst) renders it to `/resume.pdf`. Layout settings live at the top of that file. Build locally with `npm run resume:pdf` (needs [Typst](https://typst.app/)).
 - **Web page:** `src/pages/resume.astro` renders `/resume/`, with PDF and Markdown downloads.

@@ -6,8 +6,10 @@ import { SITE } from "@/config";
 import {
   resume,
   contactParts,
+  contributionText,
   dateRange,
   downloadName,
+  openSource,
   plainText,
   richHtml,
   workGroups,
@@ -128,6 +130,34 @@ const b = resume.basics;
           </>
         ))}
       </section>
+
+      {openSource.length > 0 && (
+        <section>
+          <h2>Open Source</h2>
+          {openSource.map(p => (
+            <div class="job">
+              <p class="role">
+                <span>
+                  <strong>
+                    <a href={p.url}>{p.name}</a>
+                  </strong>
+                  {p.role && <span class="muted"> · {p.role}</span>}
+                </span>
+              </p>
+              {p.summary && (
+                <p>
+                  <em set:html={richHtml(p.summary)} />
+                </p>
+              )}
+              <ul>
+                {p.contributions.map(c => (
+                  <li set:html={richHtml(contributionText(p.repo, c))} />
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      )}
     </article>
   </main>
   <Footer />
