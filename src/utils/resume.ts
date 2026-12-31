@@ -6,7 +6,10 @@ import openSourceData from "../../resume/open-source.json";
 
 export const resume = data;
 
-/** Download filename, e.g. Nevin_Zheng_Resume_2026-11.pdf */
+/**
+ * Download filename, e.g. Nevin_Zheng_Resume_2026-11.pdf. Carries the résumé's
+ * last-modified month; the page's script swaps in the month of the visit.
+ */
 export function downloadName(ext: "pdf" | "md"): string {
   const name = data.basics.name.replace(/\s+/g, "_");
   const month = data.meta.lastModified.slice(0, 7);

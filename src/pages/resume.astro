@@ -163,6 +163,23 @@ const b = resume.basics;
   <Footer />
 </Layout>
 
+<script>
+  /** Local year and month, e.g. 2026-11. */
+  const yearMonth = (date: Date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+
+  document.addEventListener("astro:page-load", () => {
+    document
+      .querySelectorAll<HTMLAnchorElement>(".resume-main a.download")
+      .forEach(link => {
+        link.download = link.download.replace(
+          /\d{4}-\d{2}/,
+          yearMonth(new Date())
+        );
+      });
+  });
+</script>
+
 <style is:global>
   /* IBM Plex Sans (OFL 1.1), same font as the PDF. Files in public/fonts/. */
   @font-face {
