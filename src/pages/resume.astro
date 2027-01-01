@@ -6,14 +6,13 @@ import { SITE } from "@/config";
 import {
   resume,
   contactParts,
-  contributionText,
   dateRange,
   downloadName,
-  openSource,
   plainText,
   richHtml,
   workGroups,
 } from "@/utils/resume";
+import { contributionText, resumeOpenSource } from "@/utils/openSource";
 
 const b = resume.basics;
 ---
@@ -131,10 +130,10 @@ const b = resume.basics;
         ))}
       </section>
 
-      {openSource.length > 0 && (
+      {resumeOpenSource.length > 0 && (
         <section>
           <h2>Open Source</h2>
-          {openSource.map(p => (
+          {resumeOpenSource.map(p => (
             <div class="job">
               <p class="role">
                 <span>
@@ -156,6 +155,9 @@ const b = resume.basics;
               </ul>
             </div>
           ))}
+          <p>
+            <a href="/open-source/">All open source contributions</a>
+          </p>
         </section>
       )}
     </article>

@@ -1,0 +1,38 @@
+---
+import Main from "@/layouts/Main.astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { SITE } from "@/config";
+import { contributionText, openSource } from "@/utils/openSource";
+import { richHtml } from "@/utils/resume";
+
+const pageDesc = "Projects I contribute to, and what I've worked on in each.";
+---
+
+<Layout title={`Open Source | ${SITE.title}`} description={pageDesc}>
+  <Header />
+  <Main pageTitle="Open Source" {pageDesc}>
+    <div class="app-prose mb-28 max-w-app">
+      {openSource.map(p => (
+        <>
+          <h2>
+            <a href={p.url}>{p.name}</a>
+          </h2>
+          {p.role && <p>{p.role}</p>}
+          {p.summary && (
+            <p>
+              <em set:html={richHtml(p.summary)} />
+            </p>
+          )}
+          <ul>
+            {p.contributions.map(c => (
+              <li set:html={richHtml(contributionText(p.repo, c))} />
+            ))}
+          </ul>
+        </>
+      ))}
+    </div>
+  </Main>
+  <Footer />
+</Layout>

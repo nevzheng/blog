@@ -1,8 +1,9 @@
 // Helpers for the résumé page and Markdown export.
 // Source of truth: resume/resume.json (JSON Resume schema) and
-// resume/open-source.json (upstream contributions).
+// resume/open-source.json (upstream contributions, read by openSource.ts).
+import { SITE } from "@/config";
 import data from "../../resume/resume.json";
-import openSourceData from "../../resume/open-source.json";
+import { contributionText, resumeOpenSource } from "./openSource";
 
 export const resume = data;
 
@@ -20,33 +21,8 @@ type Work = (typeof data.work)[number] & {
   "x-groups"?: { title: string; highlights: number[] }[];
 };
 
-type Contribution = {
-  text: string;
-  prs: number[];
-  /** Overrides the project's repo, e.g. for apache/iceberg-rust under Iceberg. */
-  repo?: string;
-};
-
-type OpenSourceProject = {
-  name: string;
-  url: string;
-  /** GitHub owner/name that the PR numbers belong to. */
-  repo: string;
-  role?: string;
-  summary?: string;
-  contributions: Contribution[];
-};
-
-/** Upstream projects contributed to. Empty hides the section everywhere. */
-export const openSource: OpenSourceProject[] = openSourceData;
-
-/** Text field for a contribution, with its PRs as [#n](url) links. */
-export function contributionText(repo: string, c: Contribution): string {
-  const links = c.prs.map(
-    n => `[#${n}](https://github.com/${c.repo ?? repo}/pull/${n})`
-  );
-  return `${c.text} (${links.join(", ")}).`;
-}
+/** Where the résumé sends readers for the full list. */
+export const openSourceUrl = new URL("/open-source/", SITE.website).href;
 
 const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
 
@@ -146,8 +122,8 @@ export function toMarkdown(): string {
     );
     if ("x-note" in e && e["x-note"]) out.push(`_${e["x-note"]}_`, "");
   }
-  if (openSource.length > 0) out.push("## Open Source", "");
-  for (const p of openSource) {
+  if (resumeOpenSource.length > 0) out.push("## Open Source", "");
+  for (const p of resumeOpenSource) {
     out.push(`**[${p.name}](${p.url})**${p.role ? ` | ${p.role}` : ""}`, "");
     if (p.summary) out.push(`_${p.summary}_`, "");
     out.push(
@@ -155,5 +131,7 @@ export function toMarkdown(): string {
       ""
     );
   }
+  if (resumeOpenSource.length > 0)
+    out.push(`[All open source contributions](${openSourceUrl})`, "");
   return out.join("\n").trimEnd() + "\n";
 }

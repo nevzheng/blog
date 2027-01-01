@@ -121,7 +121,11 @@
 })
 
 // ---------- Open source ----------
-#let open-source = json("open-source.json")
+// Only what is marked for the résumé; the site's open source page lists the rest.
+#let open-source = json("open-source.json").map(p => {
+  p.contributions = p.contributions.filter(c => c.at("resume", default: false))
+  p
+}).filter(p => p.contributions.len() > 0)
 #let contribution-text(repo, c) = {
   let links = c.prs.map(n => "[#" + str(n) + "](https://github.com/" + c.at("repo", default: repo) + "/pull/" + str(n) + ")")
   c.text + " (" + links.join(", ") + ")."
@@ -135,7 +139,7 @@
       if "summary" in p { emph(rich(p.summary)); parbreak() }
       bullets(p.contributions.map(c => contribution-text(p.repo, c)))
     })
-  })
+  } + block(above: cfg.job-gap, link("https://n8z.dev/open-source/", "All open source contributions")))
 }
 
 // Page count, for CI: typst query ... "<page-count>" --field value --one
