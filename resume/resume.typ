@@ -123,11 +123,11 @@
 // ---------- Open source ----------
 #let open-source = json("open-source.json")
 #let contribution-text(repo, c) = {
-  let links = c.prs.map(n => "[#" + str(n) + "](https://github.com/" + repo + "/pull/" + str(n) + ")")
+  let links = c.prs.map(n => "[#" + str(n) + "](https://github.com/" + c.at("repo", default: repo) + "/pull/" + str(n) + ")")
   c.text + " (" + links.join(", ") + ")."
 }
 #if open-source.len() > 0 {
-  section("Open Source Contributions", for p in open-source {
+  section("Open Source", for p in open-source {
     block(above: cfg.job-gap, {
       strong(link(p.url, p.name))
       if "role" in p { " | " + p.role }
