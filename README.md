@@ -88,4 +88,6 @@ Both feed three outputs:
 - **Web page:** `src/pages/resume.astro` renders `/resume/`, with PDF and Markdown downloads.
 - **Markdown:** `src/pages/resume.md.ts` serves `/resume.md`.
 
+After editing, run `pnpm check:resume` (also needs Typst). It checks `open-source.json` for bad dates, links and misspelled fields, and that the PDF fits in 2 pages. CI and the deploy run it too.
+
 CI builds the PDF on every deploy; it isn't committed.
