@@ -80,7 +80,7 @@ Based on [AstroPaper v5](https://github.com/satnaing/astro-paper). See their [do
 Content lives in two files:
 
 - `resume/resume.json` ([JSON Resume](https://jsonresume.org/) schema): everything except open source contributions.
-- `resume/open-source.json`: contributions, grouped by project. List PR numbers in `prs` and each renderer links them using `repo`. Leave the final period off `text`; it goes after the links. An empty list hides the section.
+- `resume/open-source.json`: contributions, grouped by project. List PR numbers in `prs` and each renderer links them using the project's `repo`, or the contribution's own `repo` if it has one. Leave the final period off `text`; it goes after the links. An empty list hides the section.
 
 Both feed three outputs:
 

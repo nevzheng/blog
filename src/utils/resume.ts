@@ -20,7 +20,12 @@ type Work = (typeof data.work)[number] & {
   "x-groups"?: { title: string; highlights: number[] }[];
 };
 
-type Contribution = { text: string; prs: number[] };
+type Contribution = {
+  text: string;
+  prs: number[];
+  /** Overrides the project's repo, e.g. for apache/iceberg-rust under Iceberg. */
+  repo?: string;
+};
 
 type OpenSourceProject = {
   name: string;
@@ -37,7 +42,9 @@ export const openSource: OpenSourceProject[] = openSourceData;
 
 /** Text field for a contribution, with its PRs as [#n](url) links. */
 export function contributionText(repo: string, c: Contribution): string {
-  const links = c.prs.map(n => `[#${n}](https://github.com/${repo}/pull/${n})`);
+  const links = c.prs.map(
+    n => `[#${n}](https://github.com/${c.repo ?? repo}/pull/${n})`
+  );
   return `${c.text} (${links.join(", ")}).`;
 }
 
@@ -139,7 +146,7 @@ export function toMarkdown(): string {
     );
     if ("x-note" in e && e["x-note"]) out.push(`_${e["x-note"]}_`, "");
   }
-  if (openSource.length > 0) out.push("## Open Source Contributions", "");
+  if (openSource.length > 0) out.push("## Open Source", "");
   for (const p of openSource) {
     out.push(`**[${p.name}](${p.url})**${p.role ? ` | ${p.role}` : ""}`, "");
     if (p.summary) out.push(`_${p.summary}_`, "");
