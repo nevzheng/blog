@@ -1,5 +1,23 @@
 [
   {
+    "name": "Apache Iceberg",
+    "url": "https://iceberg.apache.org",
+    "repo": "apache/iceberg",
+    "role": "Community contributor, spec and code review (Jul 2026–present)",
+    "summary": "Open table format for large analytic datasets.",
+    "contributions": [
+      {
+        "text": "Reviewed the specs for REST catalog read restrictions and materialized views, joined their community syncs, and reported gaps in the draft Spark integration for materialized views",
+        "prs": [13879, 11041, 9830]
+      },
+      {
+        "text": "iceberg-rust: reported bugs, reviewed PRs, and submitted a fix for REST catalog table creation",
+        "repo": "apache/iceberg-rust",
+        "prs": [4087]
+      }
+    ]
+  },
+  {
     "name": "Apache Gravitino",
     "url": "https://gravitino.apache.org",
     "repo": "apache/gravitino",
@@ -17,24 +35,6 @@
       {
         "text": "Fixed a missing scope check in the Lance REST service that let a client drop any catalog, including Hive and Iceberg catalogs it could not list; such requests now return 404",
         "prs": [14273]
-      }
-    ]
-  },
-  {
-    "name": "Apache Iceberg",
-    "url": "https://iceberg.apache.org",
-    "repo": "apache/iceberg",
-    "role": "Community contributor, spec and code review (Jul 2026–present)",
-    "summary": "Open table format for large analytic datasets.",
-    "contributions": [
-      {
-        "text": "Reviewed the specs for REST catalog read restrictions and materialized views, joined their community syncs, and reported gaps in the draft Spark integration for materialized views",
-        "prs": [13879, 11041, 9830]
-      },
-      {
-        "text": "iceberg-rust: reported bugs, reviewed PRs, and submitted a fix for REST catalog table creation",
-        "repo": "apache/iceberg-rust",
-        "prs": [4087]
       }
     ]
   }
