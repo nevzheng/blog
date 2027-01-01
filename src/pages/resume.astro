@@ -21,6 +21,9 @@ const b = resume.basics;
   description={plainText(b.summary)}
 >
   <div slot="before" class="downloads flex flex-wrap justify-end gap-3 text-sm">
+    <a class="download" href="/resume.pdf" target="_blank">
+      View PDF
+    </a>
     <a class="download" href="/resume.pdf" download={downloadName("pdf")}>
       Download PDF
     </a>
@@ -145,7 +148,7 @@ const b = resume.basics;
 
   document.addEventListener("astro:page-load", () => {
     document
-      .querySelectorAll<HTMLAnchorElement>(".resume-main a.download")
+      .querySelectorAll<HTMLAnchorElement>(".resume-main a[download]")
       .forEach(link => {
         link.download = link.download.replace(
           /\d{4}-\d{2}/,
