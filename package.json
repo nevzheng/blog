@@ -8,6 +8,7 @@
     "build": "node scripts/fetch-fonts.mjs && astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/",
     "preview": "astro preview",
     "resume:pdf": "node scripts/fetch-fonts.mjs && typst compile --ignore-system-fonts --font-path resume/fonts resume/resume.typ public/resume.pdf",
+    "check:resume": "node scripts/fetch-fonts.mjs && node scripts/check-resume.mjs",
     "sync": "astro sync",
     "astro": "astro",
     "format:check": "prettier --check .",

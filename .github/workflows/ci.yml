@@ -76,14 +76,20 @@ jobs:
             public/fonts
           key: fonts-${{ hashFiles('scripts/fetch-fonts.mjs') }}
 
-      - name: "🔤 Download fonts"
-        run: node scripts/fetch-fonts.mjs
+      - name: "📦 Install pnpm"
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - name: "📦 Install dependencies"
+        run: pnpm install --frozen-lockfile
 
       - name: "📄 Build resume PDF"
-        run: typst compile --ignore-system-fonts --font-path resume/fonts resume/resume.typ resume.pdf
+        run: pnpm run resume:pdf
 
-      - name: "📏 Resume stays within 2 pages"
-        run: |
-          pages=$(typst query --ignore-system-fonts --font-path resume/fonts resume/resume.typ "<page-count>" --field value --one)
-          echo "Resume PDF has $pages page(s)"
-          if [ "$pages" -gt 2 ]; then echo "::error::Resume PDF is $pages pages (limit 2)"; exit 1; fi
+      - name: "📏 Check resume data and page limit"
+        run: pnpm run check:resume

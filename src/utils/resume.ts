@@ -3,6 +3,7 @@
 // resume/open-source.json (upstream contributions, read by openSource.ts).
 import { SITE } from "@/config";
 import data from "../../resume/resume.json";
+import { LINK } from "./links";
 import { resumeOpenSource } from "./openSource";
 
 export const resume = data;
@@ -23,8 +24,6 @@ type Work = (typeof data.work)[number] & {
 
 /** Where the résumé sends readers for the full list. */
 export const openSourceUrl = new URL("/open-source/", SITE.website).href;
-
-const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
 
 /** Plain text for a text field: [label](url) becomes label. */
 export function plainText(text: string): string {
