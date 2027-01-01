@@ -3,7 +3,7 @@
 // resume/open-source.json (upstream contributions, read by openSource.ts).
 import { SITE } from "@/config";
 import data from "../../resume/resume.json";
-import { contributionText, resumeOpenSource } from "./openSource";
+import { resumeOpenSource } from "./openSource";
 
 export const resume = data;
 
@@ -124,10 +124,11 @@ export function toMarkdown(): string {
   }
   if (resumeOpenSource.length > 0) out.push("## Open Source", "");
   for (const p of resumeOpenSource) {
-    out.push(`**[${p.name}](${p.url})**${p.role ? ` | ${p.role}` : ""}`, "");
-    if (p.summary) out.push(`_${p.summary}_`, "");
+    const links = p.links.map(l => `[${l.label}](${l.url})`);
     out.push(
-      ...p.contributions.map(c => `- ${contributionText(p.repo, c)}`),
+      [`**[${p.name}](${p.url})**`, p.role, ...links, dateRange(p)].join(" | "),
+      "",
+      ...p.contributions.map(c => `- ${c.text}`),
       ""
     );
   }

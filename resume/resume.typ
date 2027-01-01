@@ -126,18 +126,12 @@
   p.contributions = p.contributions.filter(c => c.at("resume", default: false))
   p
 }).filter(p => p.contributions.len() > 0)
-#let contribution-text(repo, c) = {
-  let links = c.prs.map(n => "[#" + str(n) + "](https://github.com/" + c.at("repo", default: repo) + "/pull/" + str(n) + ")")
-  c.text + " (" + links.join(", ") + ")."
-}
 #if open-source.len() > 0 {
   section("Open Source", for p in open-source {
     block(above: cfg.job-gap, {
-      strong(link(p.url, p.name))
-      if "role" in p { " | " + p.role }
-      parbreak()
-      if "summary" in p { emph(rich(p.summary)); parbreak() }
-      bullets(p.contributions.map(c => contribution-text(p.repo, c)))
+      let links = p.at("links", default: ()).map(l => link(l.url, l.label))
+      (strong(link(p.url, p.name)), p.role, ..links, dates(p)).join(" | ")
+      bullets(p.contributions.map(c => c.text))
     })
   } + block(above: cfg.job-gap, link("https://n8z.dev/open-source/", "All open source contributions")))
 }

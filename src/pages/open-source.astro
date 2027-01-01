@@ -1,38 +1,14 @@
 ---
-import Main from "@/layouts/Main.astro";
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
+import ResumeLayout from "@/layouts/ResumeLayout.astro";
+import OpenSource from "@/components/OpenSource.astro";
 import { SITE } from "@/config";
-import { contributionText, openSource } from "@/utils/openSource";
-import { richHtml } from "@/utils/resume";
+import { openSource } from "@/utils/openSource";
 
-const pageDesc = "Projects I contribute to, and what I've worked on in each.";
+const description = "Selected work on Apache data projects.";
 ---
 
-<Layout title={`Open Source | ${SITE.title}`} description={pageDesc}>
-  <Header />
-  <Main pageTitle="Open Source" {pageDesc}>
-    <div class="app-prose mb-28 max-w-app">
-      {openSource.map(p => (
-        <>
-          <h2>
-            <a href={p.url}>{p.name}</a>
-          </h2>
-          {p.role && <p>{p.role}</p>}
-          {p.summary && (
-            <p>
-              <em set:html={richHtml(p.summary)} />
-            </p>
-          )}
-          <ul>
-            {p.contributions.map(c => (
-              <li set:html={richHtml(contributionText(p.repo, c))} />
-            ))}
-          </ul>
-        </>
-      ))}
-    </div>
-  </Main>
-  <Footer />
-</Layout>
+<ResumeLayout title={`Open Source | ${SITE.title}`} {description}>
+  <h1 class="name">Open Source</h1>
+  <p class="contact">{description}</p>
+  <OpenSource title="Projects" projects={openSource} />
+</ResumeLayout>

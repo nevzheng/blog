@@ -4,26 +4,27 @@ import { z } from "astro/zod";
 import data from "../../resume/open-source.json";
 
 // Strict, so a typo in the JSON fails the build instead of hiding an entry.
-const contributionSchema = z.strictObject({
-  text: z.string(),
-  prs: z.array(z.number()).min(1),
-  /** Overrides the project's repo, e.g. for apache/iceberg-rust under Iceberg. */
-  repo: z.string().optional(),
-  /** Also show on the résumé. */
-  resume: z.boolean().default(false),
-});
-
 const projectSchema = z.strictObject({
   name: z.string(),
   url: z.string(),
-  /** GitHub owner/name that the PR numbers belong to. */
-  repo: z.string(),
-  role: z.string().optional(),
-  summary: z.string().optional(),
-  contributions: z.array(contributionSchema),
+  role: z.string(),
+  startDate: z.string(),
+  endDate: z.string().optional(),
+  /** Shown after the role, e.g. a search for every PR in the project. */
+  links: z
+    .array(z.strictObject({ label: z.string(), url: z.string() }))
+    .default([]),
+  contributions: z.array(
+    z.strictObject({
+      /** May contain [label](url) links. */
+      text: z.string(),
+      /** Also show on the résumé. */
+      resume: z.boolean().default(false),
+    })
+  ),
 });
 
-type Contribution = z.infer<typeof contributionSchema>;
+export type OpenSourceProject = z.infer<typeof projectSchema>;
 
 export const openSource = z.array(projectSchema).parse(data);
 
@@ -31,11 +32,3 @@ export const openSource = z.array(projectSchema).parse(data);
 export const resumeOpenSource = openSource
   .map(p => ({ ...p, contributions: p.contributions.filter(c => c.resume) }))
   .filter(p => p.contributions.length > 0);
-
-/** Text field for a contribution, with its PRs as [#n](url) links. */
-export function contributionText(repo: string, c: Contribution): string {
-  const links = c.prs.map(
-    n => `[#${n}](https://github.com/${c.repo ?? repo}/pull/${n})`
-  );
-  return `${c.text} (${links.join(", ")}).`;
-}
