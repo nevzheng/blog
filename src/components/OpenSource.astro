@@ -1,0 +1,61 @@
+---
+import type { OpenSourceProject } from "@/utils/openSource";
+import { dateRange, richHtml } from "@/utils/resume";
+
+type Props = { title: string; projects: OpenSourceProject[] };
+
+const { title, projects } = Astro.props;
+---
+
+<section>
+  <h2>{title}</h2>
+  {projects.map(p => (
+    <div class="job">
+      <p class="role">
+        <span>
+          <strong>
+            <a href={p.url}>{p.name}</a>
+          </strong>
+          <span class="muted">
+            {` · ${p.role}`}
+            {p.links.map(l => (
+              <>
+                {" · "}
+                <a href={l.url}>{l.label}</a>
+              </>
+            ))}
+          </span>
+        </span>
+        <span class="when">{dateRange(p)}</span>
+      </p>
+      {p.contributions.length > 0 && (
+        <ul>
+          {p.contributions.map(c => (
+            <li set:html={richHtml(c.text)} />
+          ))}
+        </ul>
+      )}
+      {p.subprojects.map(s => (
+        <>
+          <p>
+            <em>{s.name}</em>
+            <span class="muted">
+              {s.links.map(l => (
+                <>
+                  {" · "}
+                  <a href={l.url}>{l.label}</a>
+                </>
+              ))}
+            </span>
+          </p>
+          <ul>
+            {s.contributions.map(c => (
+              <li set:html={richHtml(c.text)} />
+            ))}
+          </ul>
+        </>
+      ))}
+    </div>
+  ))}
+  <slot />
+</section>

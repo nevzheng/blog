@@ -121,21 +121,29 @@
 })
 
 // ---------- Open source ----------
-#let open-source = json("open-source.json")
-#let contribution-text(repo, c) = {
-  let links = c.prs.map(n => "[#" + str(n) + "](https://github.com/" + c.at("repo", default: repo) + "/pull/" + str(n) + ")")
-  c.text + " (" + links.join(", ") + ")."
-}
+// Only what is marked for the résumé; the site's open source page lists the rest.
+#let for-resume(x) = x.at("contributions", default: ()).filter(c => c.at("resume", default: false))
+#let open-source = json("open-source.json").map(p => {
+  p.contributions = for-resume(p)
+  p.subprojects = p.at("subprojects", default: ()).map(s => {
+    s.contributions = for-resume(s)
+    s
+  }).filter(s => s.contributions.len() > 0)
+  p
+}).filter(p => p.contributions.len() + p.subprojects.len() > 0)
+#let links(x) = x.at("links", default: ()).map(l => link(l.url, l.label))
 #if open-source.len() > 0 {
   section("Open Source", for p in open-source {
     block(above: cfg.job-gap, {
-      strong(link(p.url, p.name))
-      if "role" in p { " | " + p.role }
-      parbreak()
-      if "summary" in p { emph(rich(p.summary)); parbreak() }
-      bullets(p.contributions.map(c => contribution-text(p.repo, c)))
+      (strong(link(p.url, p.name)), p.role, ..links(p), dates(p)).join(" | ")
+      if p.contributions.len() > 0 { bullets(p.contributions.map(c => c.text)) }
+      for s in p.subprojects {
+        parbreak()
+        (emph(s.name), ..links(s)).join(" | ")
+        bullets(s.contributions.map(c => c.text))
+      }
     })
-  })
+  } + block(above: cfg.job-gap, link("https://n8z.dev/open-source/", "All open source contributions")))
 }
 
 // Page count, for CI: typst query ... "<page-count>" --field value --one

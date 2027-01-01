@@ -2,39 +2,69 @@
   {
     "name": "Apache Iceberg",
     "url": "https://iceberg.apache.org",
-    "repo": "apache/iceberg",
-    "role": "Community contributor, spec and code review (Jul 2026–present)",
-    "summary": "Open table format for large analytic datasets.",
-    "contributions": [
+    "role": "Community contributor",
+    "startDate": "2026-07",
+    "subprojects": [
       {
-        "text": "Reviewed the specs for REST catalog read restrictions and materialized views, joined their community syncs, and reported gaps in the draft Spark integration for materialized views",
-        "prs": [13879, 11041, 9830]
+        "name": "Specification",
+        "links": [
+          {
+            "label": "All activity",
+            "url": "https://github.com/apache/iceberg/pulls?q=is%3Apr+involves%3Anevzheng"
+          }
+        ],
+        "contributions": [
+          {
+            "text": "Reviewed the REST catalog spec for [read restrictions](https://github.com/apache/iceberg/pull/13879): row filters and column masks.",
+            "resume": true
+          },
+          {
+            "text": "Reviewed the [materialized views spec](https://github.com/apache/iceberg/pull/11041) and reported gaps in the [draft Spark integration](https://github.com/apache/iceberg/pull/9830).",
+            "resume": true
+          }
+        ]
       },
       {
-        "text": "iceberg-rust: reported bugs, reviewed PRs, and submitted a fix for REST catalog table creation",
-        "repo": "apache/iceberg-rust",
-        "prs": [4087]
+        "name": "Iceberg Rust",
+        "links": [
+          {
+            "label": "All activity",
+            "url": "https://github.com/apache/iceberg-rust/issues?q=involves%3Anevzheng"
+          }
+        ],
+        "contributions": [
+          {
+            "text": "Opened a [fix](https://github.com/apache/iceberg-rust/pull/4087) so new REST catalog tables get the requested format version.",
+            "resume": true
+          }
+        ]
       }
     ]
   },
   {
     "name": "Apache Gravitino",
     "url": "https://gravitino.apache.org",
-    "repo": "apache/gravitino",
-    "role": "Contributor, 32 merged PRs (Jul–Nov 2026, at Datastrato)",
-    "summary": "Open-source metadata catalog for Iceberg, Hive, relational databases, and other data sources.",
+    "role": "Contributor, at Datastrato",
+    "startDate": "2026-07",
+    "endDate": "2026-11",
+    "links": [
+      {
+        "label": "All 32 merged PRs",
+        "url": "https://github.com/apache/gravitino/pulls?q=is%3Apr+author%3Anevzheng+is%3Amerged"
+      }
+    ],
     "contributions": [
       {
-        "text": "Added Apache Iceberg v3 data types (variant, geometry, geography, nanosecond timestamps, unknown) to Gravitino's type system and Iceberg catalog, and enabled v3 table creation; shipped in 2.0.0",
-        "prs": [11932, 11938, 11957, 11958, 11969]
+        "text": "Added Iceberg v3 support: [variant](https://github.com/apache/gravitino/pull/11932), [geospatial](https://github.com/apache/gravitino/pull/11958), and [nanosecond timestamp](https://github.com/apache/gravitino/pull/11938) types, plus [v3 table creation](https://github.com/apache/gravitino/pull/11957). Shipped in 2.0.0.",
+        "resume": true
       },
       {
-        "text": "Cut core database test time (H2, MySQL, PostgreSQL) from 55 to 10.6 min (5.2x) by reusing backends per test class, deleting rows instead of truncating 46 tables, and keeping test data on tmpfs",
-        "prs": [13518, 13899]
+        "text": "Cut core database test time from 55 to 10.6 minutes (5.2x) by [reusing backends](https://github.com/apache/gravitino/pull/13518) and [speeding up cleanup](https://github.com/apache/gravitino/pull/13899).",
+        "resume": true
       },
       {
-        "text": "Fixed a missing scope check in the Lance REST service that let a client drop any catalog, including Hive and Iceberg catalogs it could not list; such requests now return 404",
-        "prs": [14273]
+        "text": "Fixed a [missing scope check](https://github.com/apache/gravitino/pull/14273) that let clients drop catalogs they couldn't list.",
+        "resume": true
       }
     ]
   }

@@ -1,0 +1,14 @@
+---
+import ResumeLayout from "@/layouts/ResumeLayout.astro";
+import OpenSource from "@/components/OpenSource.astro";
+import { SITE } from "@/config";
+import { openSource } from "@/utils/openSource";
+
+const description = "Selected work on Apache data projects.";
+---
+
+<ResumeLayout title={`Open Source | ${SITE.title}`} {description}>
+  <h1 class="name">Open Source</h1>
+  <p class="contact">{description}</p>
+  <OpenSource title="Projects" projects={openSource} />
+</ResumeLayout>
