@@ -80,7 +80,7 @@ Based on [AstroPaper v5](https://github.com/satnaing/astro-paper). See their [do
 Content lives in two files:
 
 - `resume/resume.json` ([JSON Resume](https://jsonresume.org/) schema): everything except open source contributions.
-- `resume/open-source.json`: contributions, grouped by project, most important first (file order is display order). `text` can hold `[label](url)` links. Everything shows on `/open-source/`; `"resume": true` also puts it on the résumé.
+- `resume/open-source.json`: contributions, grouped by project, most important first (file order is display order). Group them under `subprojects` when a project has several parts. `text` can hold `[label](url)` links. Everything shows on `/open-source/`; `"resume": true` also puts it on the résumé.
 
 Both feed three outputs:
 

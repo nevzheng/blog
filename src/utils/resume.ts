@@ -83,6 +83,9 @@ export function contactParts() {
   ];
 }
 
+const mdLinks = (links: { label: string; url: string }[]) =>
+  links.map(l => `[${l.label}](${l.url})`);
+
 export function toMarkdown(): string {
   const b = data.basics;
   const out: string[] = [];
@@ -124,13 +127,24 @@ export function toMarkdown(): string {
   }
   if (resumeOpenSource.length > 0) out.push("## Open Source", "");
   for (const p of resumeOpenSource) {
-    const links = p.links.map(l => `[${l.label}](${l.url})`);
     out.push(
-      [`**[${p.name}](${p.url})**`, p.role, ...links, dateRange(p)].join(" | "),
-      "",
-      ...p.contributions.map(c => `- ${c.text}`),
+      [
+        `**[${p.name}](${p.url})**`,
+        p.role,
+        ...mdLinks(p.links),
+        dateRange(p),
+      ].join(" | "),
       ""
     );
+    if (p.contributions.length > 0)
+      out.push(...p.contributions.map(c => `- ${c.text}`), "");
+    for (const s of p.subprojects)
+      out.push(
+        [`_${s.name}_`, ...mdLinks(s.links)].join(" | "),
+        "",
+        ...s.contributions.map(c => `- ${c.text}`),
+        ""
+      );
   }
   if (resumeOpenSource.length > 0)
     out.push(`[All open source contributions](${openSourceUrl})`, "");

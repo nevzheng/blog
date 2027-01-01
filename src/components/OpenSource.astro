@@ -17,8 +17,7 @@ const { title, projects } = Astro.props;
             <a href={p.url}>{p.name}</a>
           </strong>
           <span class="muted">
-            {" · "}
-            {p.role}
+            {` · ${p.role}`}
             {p.links.map(l => (
               <>
                 {" · "}
@@ -29,11 +28,33 @@ const { title, projects } = Astro.props;
         </span>
         <span class="when">{dateRange(p)}</span>
       </p>
-      <ul>
-        {p.contributions.map(c => (
-          <li set:html={richHtml(c.text)} />
-        ))}
-      </ul>
+      {p.contributions.length > 0 && (
+        <ul>
+          {p.contributions.map(c => (
+            <li set:html={richHtml(c.text)} />
+          ))}
+        </ul>
+      )}
+      {p.subprojects.map(s => (
+        <>
+          <p>
+            <em>{s.name}</em>
+            <span class="muted">
+              {s.links.map(l => (
+                <>
+                  {" · "}
+                  <a href={l.url}>{l.label}</a>
+                </>
+              ))}
+            </span>
+          </p>
+          <ul>
+            {s.contributions.map(c => (
+              <li set:html={richHtml(c.text)} />
+            ))}
+          </ul>
+        </>
+      ))}
     </div>
   ))}
   <slot />

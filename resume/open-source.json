@@ -4,28 +4,40 @@
     "url": "https://iceberg.apache.org",
     "role": "Community contributor",
     "startDate": "2026-07",
-    "links": [
+    "subprojects": [
       {
-        "label": "Spec activity",
-        "url": "https://github.com/apache/iceberg/pulls?q=is%3Apr+involves%3Anevzheng"
+        "name": "Specification",
+        "links": [
+          {
+            "label": "All activity",
+            "url": "https://github.com/apache/iceberg/pulls?q=is%3Apr+involves%3Anevzheng"
+          }
+        ],
+        "contributions": [
+          {
+            "text": "Reviewed the REST catalog spec for [read restrictions](https://github.com/apache/iceberg/pull/13879): row filters and column masks.",
+            "resume": true
+          },
+          {
+            "text": "Reviewed the [materialized views spec](https://github.com/apache/iceberg/pull/11041) and reported gaps in the [draft Spark integration](https://github.com/apache/iceberg/pull/9830).",
+            "resume": true
+          }
+        ]
       },
       {
-        "label": "Rust activity",
-        "url": "https://github.com/apache/iceberg-rust/issues?q=involves%3Anevzheng"
-      }
-    ],
-    "contributions": [
-      {
-        "text": "Reviewed the REST catalog spec for [read restrictions](https://github.com/apache/iceberg/pull/13879): row filters and column masks.",
-        "resume": true
-      },
-      {
-        "text": "Reviewed the [materialized views spec](https://github.com/apache/iceberg/pull/11041) and reported gaps in the [draft Spark integration](https://github.com/apache/iceberg/pull/9830).",
-        "resume": true
-      },
-      {
-        "text": "Opened a [fix in iceberg-rust](https://github.com/apache/iceberg-rust/pull/4087) so new REST catalog tables get the requested format version.",
-        "resume": true
+        "name": "Iceberg Rust",
+        "links": [
+          {
+            "label": "All activity",
+            "url": "https://github.com/apache/iceberg-rust/issues?q=involves%3Anevzheng"
+          }
+        ],
+        "contributions": [
+          {
+            "text": "Opened a [fix](https://github.com/apache/iceberg-rust/pull/4087) so new REST catalog tables get the requested format version.",
+            "resume": true
+          }
+        ]
       }
     ]
   },

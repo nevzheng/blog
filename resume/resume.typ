@@ -122,16 +122,26 @@
 
 // ---------- Open source ----------
 // Only what is marked for the résumé; the site's open source page lists the rest.
+#let for-resume(x) = x.at("contributions", default: ()).filter(c => c.at("resume", default: false))
 #let open-source = json("open-source.json").map(p => {
-  p.contributions = p.contributions.filter(c => c.at("resume", default: false))
+  p.contributions = for-resume(p)
+  p.subprojects = p.at("subprojects", default: ()).map(s => {
+    s.contributions = for-resume(s)
+    s
+  }).filter(s => s.contributions.len() > 0)
   p
-}).filter(p => p.contributions.len() > 0)
+}).filter(p => p.contributions.len() + p.subprojects.len() > 0)
+#let links(x) = x.at("links", default: ()).map(l => link(l.url, l.label))
 #if open-source.len() > 0 {
   section("Open Source", for p in open-source {
     block(above: cfg.job-gap, {
-      let links = p.at("links", default: ()).map(l => link(l.url, l.label))
-      (strong(link(p.url, p.name)), p.role, ..links, dates(p)).join(" | ")
-      bullets(p.contributions.map(c => c.text))
+      (strong(link(p.url, p.name)), p.role, ..links(p), dates(p)).join(" | ")
+      if p.contributions.len() > 0 { bullets(p.contributions.map(c => c.text)) }
+      for s in p.subprojects {
+        parbreak()
+        (emph(s.name), ..links(s)).join(" | ")
+        bullets(s.contributions.map(c => c.text))
+      }
     })
   } + block(above: cfg.job-gap, link("https://n8z.dev/open-source/", "All open source contributions")))
 }
